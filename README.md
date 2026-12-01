@@ -36,7 +36,9 @@ Each step also runs on its own, and every step is safe to re-run:
 [yay](https://github.com/Jguer/yay) (bootstrapped if missing) installs
 `packages/aur.txt`. On Ubuntu, apt installs `packages/ubuntu.txt` and snap
 installs `packages/snap.txt`. Snap covers apps that apt lacks or ships too
-old, such as Neovim, Ghostty, and VS Code. An app already installed
+old, such as Neovim and VS Code. Ghostty comes from apt through the
+[ghostty-ubuntu](https://github.com/mkasberg/ghostty-ubuntu) PPA, which
+builds each Ubuntu release; a Ghostty snap left from an older run is removed. An app already installed
 from a .deb (VS Code or Signal from its vendor's apt repo) keeps that copy, and
 its snap is skipped. On both distros the script also
 installs micromamba, uv, Claude Code, and a stable Rust toolchain, and

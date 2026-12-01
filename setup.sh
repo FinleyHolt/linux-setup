@@ -68,9 +68,12 @@ packages_ubuntu() {
 	local pkgs codename tmp name flags path
 	codename="${UBUNTU_CODENAME:-$VERSION_CODENAME}"
 
-	step "apt sources: universe, multiverse, Tailscale"
+	step "apt sources: universe, multiverse, Tailscale, Ghostty"
 	sudo add-apt-repository -y universe
 	sudo add-apt-repository -y multiverse
+	# Ghostty from apt: the ghostty-ubuntu PPA builds every supported release
+	# and runs ahead of the Ubuntu archive (26.04 carries Ghostty there too).
+	sudo add-apt-repository -y ppa:mkasberg/ghostty-ubuntu
 	curl -fsSL "https://pkgs.tailscale.com/stable/ubuntu/$codename.noarmor.gpg" |
 		sudo tee /usr/share/keyrings/tailscale-archive-keyring.gpg >/dev/null
 	curl -fsSL "https://pkgs.tailscale.com/stable/ubuntu/$codename.tailscale-keyring.list" |
@@ -81,6 +84,11 @@ packages_ubuntu() {
 	sudo apt-get update
 	sudo apt-get upgrade -y
 	sudo apt-get install -y "${pkgs[@]}" tailscale
+	# Ghostty came from snap before 2026-12; the apt copy replaces it.
+	if snap list ghostty >/dev/null 2>&1; then
+		step "removing the Ghostty snap (apt's ghostty replaces it)"
+		sudo snap remove ghostty
+	fi
 
 	step "snaps"
 	while read -r name flags; do

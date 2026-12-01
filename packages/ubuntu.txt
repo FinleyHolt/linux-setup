@@ -44,6 +44,7 @@ podman
 
 # Desktop
 snapd
+ghostty   # from the ghostty-ubuntu PPA, which setup.sh adds
 gnome-tweaks
 gnome-shell-extension-manager
 gnome-browser-connector
