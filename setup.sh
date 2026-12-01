@@ -65,7 +65,7 @@ packages_arch() {
 }
 
 packages_ubuntu() {
-	local pkgs codename tmp name flags
+	local pkgs codename tmp name flags path
 	codename="${UBUNTU_CODENAME:-$VERSION_CODENAME}"
 
 	step "apt sources: universe, multiverse, Tailscale"
@@ -84,7 +84,15 @@ packages_ubuntu() {
 
 	step "snaps"
 	while read -r name flags; do
-		snap list "$name" >/dev/null 2>&1 || sudo snap install "$name" ${flags:+"$flags"}
+		snap list "$name" >/dev/null 2>&1 && continue
+		# An app already installed from a .deb (VS Code and Signal from their
+		# vendors' apt repos) keeps that copy; the snap would sit beside it as
+		# a second launcher with its own settings.
+		if path="$(command -v "$name")" && [[ "$path" != /snap/* ]]; then
+			warn "$name is already installed at $path; snap skipped"
+			continue
+		fi
+		sudo snap install "$name" ${flags:+"$flags"}
 	done < <(entries snap.txt)
 
 	if ! have google-chrome; then
@@ -301,9 +309,11 @@ gnome() {
 	dconf load / <"$REPO/gnome/settings.ini"
 	zed_launcher
 	if [ "$DISTRO" = ubuntu ]; then
-		# Ubuntu's own dock fights Dash to Dock, and Yaru carries the accent
-		# in the theme name.
+		# Ubuntu's own dock fights Dash to Dock, Ubuntu's fork of Tiling
+		# Assistant would tile every window a second time beside the upstream
+		# one installed above, and Yaru carries the accent in the theme name.
 		gnome-extensions disable ubuntu-dock@ubuntu.com 2>/dev/null || true
+		gnome-extensions disable tiling-assistant@ubuntu.com 2>/dev/null || true
 		gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-blue-dark'
 		gsettings set org.gnome.desktop.interface icon-theme 'Yaru-blue'
 	fi
