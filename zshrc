@@ -53,3 +53,4 @@ unset f
 if [ -f "$HOME/.zshrc.local" ]; then
     source "$HOME/.zshrc.local"
 fi
+[ -f ~/.config/stark/env ] && . ~/.config/stark/env  # genai.mil STARK API key
