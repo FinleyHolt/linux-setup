@@ -179,7 +179,7 @@ link() {
 }
 
 dotfiles() {
-	local custom="$HOME/.oh-my-zsh/custom/plugins" plugin conf zsh_path script
+	local custom="$HOME/.oh-my-zsh/custom/plugins" plugin zsh_path script
 
 	[ -d "$HOME/.oh-my-zsh" ] ||
 		git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
@@ -196,27 +196,6 @@ dotfiles() {
 	for script in "$REPO"/bin/*; do
 		link "bin/${script##*/}" "$HOME/.local/bin/${script##*/}"
 	done
-
-	# cheat reads ~/.config/cheat; the Ubuntu snap is confined to its own copy.
-	conf="$HOME/.config/cheat/conf.yml"
-	if [ "$DISTRO" = ubuntu ]; then
-		conf="$HOME/snap/cheat/common/.config/cheat/conf.yml"
-	fi
-	if [ ! -e "$conf" ]; then
-		mkdir -p "$(dirname "$conf")"
-		cat >"$conf" <<-EOF
-			editor: nvim
-			colorize: true
-			style: monokai
-			pager: less -FRX
-			cheatpaths:
-			  - name: personal
-			    path: $REPO/cheatsheets
-			    tags: [ personal ]
-			    readonly: false
-		EOF
-		step "wrote $conf"
-	fi
 
 	zsh_path="$(command -v zsh || true)"
 	if [ -n "$zsh_path" ] && [ "$(getent passwd "$USER" | cut -d: -f7)" != "$zsh_path" ]; then

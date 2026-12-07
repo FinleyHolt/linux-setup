@@ -69,10 +69,8 @@ signal-desktop
 obsidian
 zed
 libreoffice-fresh
-okular
 pdfarranger
 rnote
 mpv
-vlc
 gst-libav
 hunspell-en_us

@@ -6,7 +6,5 @@ obsidian --classic
 spotify
 discord
 signal-desktop
-drawio
 zotero-snap
 localsend
-cheat

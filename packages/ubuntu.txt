@@ -62,9 +62,7 @@ biber
 
 # Apps
 libreoffice
-okular
 pdfarranger
 mpv
-vlc
 gstreamer1.0-libav
 hunspell-en-us

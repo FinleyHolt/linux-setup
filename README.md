@@ -49,8 +49,7 @@ enables `tailscaled`.
 `~/.config/zed`, and each
 script in `bin/` into `~/.local/bin`. Any
 file already in one of those places is first moved to
-`<file>.bak-<timestamp>`. It also points [cheat](https://github.com/cheat/cheat)
-at `cheatsheets/`.
+`<file>.bak-<timestamp>`.
 
 - **zsh**: Oh My Zsh with syntax highlighting and autosuggestions, a plain
   `user ~/path %` prompt, micromamba, and `y` to open yazi and stay in the
