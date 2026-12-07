@@ -12,7 +12,7 @@
 //   a terminal: Ctrl-Tab and Ctrl-Shift-Tab between tabs, Ctrl-Shift-W close,
 //   Shift-Enter a newline (for Claude Code).
 //   Projects: Ctrl-Alt-O the recent projects, local and remote; Ctrl-Alt-Shift-O
-//   the remote list (the Thor's ~/Github, in settings.json). Vim mode takes
+//   the remote list (the Framework's ~/Github, in settings.json). Vim mode takes
 //   Ctrl-R for redo, so the recent projects need a key of their own.
 //   Ctrl-Shift-N, Zed's new window, opens the remote list first; the project
 //   picked there opens in the new window.
