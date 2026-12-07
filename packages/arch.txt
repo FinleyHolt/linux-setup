@@ -68,7 +68,6 @@ discord
 signal-desktop
 obsidian
 zed
-thunderbird
 libreoffice-fresh
 okular
 pdfarranger

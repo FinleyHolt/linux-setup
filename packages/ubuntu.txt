@@ -61,7 +61,6 @@ texlive-plain-generic
 biber
 
 # Apps
-thunderbird
 libreoffice
 okular
 pdfarranger
