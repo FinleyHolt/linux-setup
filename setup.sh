@@ -204,8 +204,10 @@ dotfiles() {
 	fi
 
 	if have nvim; then
+		# The versions in nvim/lazy-lock.json, so every machine matches. To move
+		# to newer ones, run :Lazy update in nvim and commit the lock file.
 		step "installing Neovim plugins"
-		nvim --headless "+Lazy! sync" +qa || warn "Lazy sync failed; open nvim to retry"
+		nvim --headless "+Lazy! restore" +qa || warn "Lazy restore failed; open nvim to retry"
 	fi
 }
 

@@ -40,7 +40,7 @@ Ctrl+l                       Live grep (Telescope)
 # Completion popup appears automatically as you type
 Ctrl+Space                   Trigger completion manually
 Ctrl+n / Ctrl+p              Next/previous item
-Ctrl+y / Enter               Accept completion
+Ctrl+y                       Accept completion
 Ctrl+e                       Dismiss completion
 
 # ==================== TERMINAL ====================
@@ -65,7 +65,7 @@ Space g d                    Diff this file
 Space c f                    Format buffer manually
 
 # Formatters by language:
-# Python    — isort + black
+# Python    — ruff (imports + format)
 # C/C++     — clang-format
 # Shell     — shfmt
 # Markdown  — prettier
@@ -125,6 +125,6 @@ Space a d                    Deny diff from Claude
 # Bash/Zsh  — bash-language-server
 
 gd                           Go to definition
-gr                           Go to references
+grr                          Go to references
 K                            Hover docs
-Space rn                     Rename symbol (if configured)
+grn                          Rename symbol

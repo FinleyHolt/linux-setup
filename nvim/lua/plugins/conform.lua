@@ -8,7 +8,7 @@ return {
     },
     opts = {
       formatters_by_ft = {
-        python = { "isort", "black" },
+        python = { "ruff_organize_imports", "ruff_format" },
         c = { "clang-format" },
         cpp = { "clang-format" },
         sh = { "shfmt" },
@@ -29,12 +29,17 @@ return {
     dependencies = { "williamboman/mason.nvim" },
     opts = {
       ensure_installed = {
-        "black",
-        "isort",
+        -- Language servers, set up in mason.lua
+        "pyright",
+        "ruff",  -- also formats Python, above
+        "clangd",
+        "bash-language-server",
+        -- Formatters, the Python debugger
         "clang-format",
         "shfmt",
         "prettier",
         "debugpy",
+        "tree-sitter-cli",  -- compiles the parsers in treesitter.lua
       },
     },
   },

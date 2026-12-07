@@ -1,31 +1,14 @@
--- lua/plugins/catppuccin.lua
-
-
-
 return {
-
-  "catppuccin/nvim",  -- Plugin name
-
-  name = "catppuccin",  -- Plugin's local name
-
-  priority = 1000,  -- To make sure it loads early
-
+  "catppuccin/nvim",
+  name = "catppuccin",
+  priority = 1000,  -- Load before anything that reads the colors
   config = function()
-
-    -- Set colorscheme when the plugin is loaded
-
     vim.cmd.colorscheme("catppuccin")
 
-
-
-    -- Additional highlight settings can be moved here
-
+    -- No fill, so Ghostty's transparency shows through
     vim.cmd("highlight Normal ctermbg=none guibg=none")
-
     vim.cmd("highlight NonText ctermbg=none guibg=none")
-
     vim.cmd("highlight StatusLine ctermbg=none guibg=none")
-
     vim.cmd("highlight LineNr ctermbg=none guibg=none")
 
     -- Completion menu: no fill, so Ghostty's transparency shows through like the
@@ -35,8 +18,5 @@ return {
     vim.api.nvim_set_hl(0, "BlinkCmpMenuBorder", { fg = p.overlay0, bg = "NONE" })
     vim.api.nvim_set_hl(0, "BlinkCmpDoc", { fg = p.text, bg = "NONE" })
     vim.api.nvim_set_hl(0, "BlinkCmpDocBorder", { fg = p.overlay0, bg = "NONE" })
-
-  end
-
+  end,
 }
-

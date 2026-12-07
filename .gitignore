@@ -1,5 +1,3 @@
-# Written by lazy.nvim on every update; machine-specific.
-nvim/lazy-lock.json
 nvim/.luarc.json
 
 # Machine-local shell config and secrets never belong here.

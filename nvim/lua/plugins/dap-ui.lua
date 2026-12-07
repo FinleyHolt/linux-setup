@@ -17,6 +17,21 @@ return {
     dapui.setup()
 
     local dap = require("dap")
+    -- Mason's debugpy runs the debugger; the program runs in the active env.
+    dap.adapters.python = { type = "executable", command = "debugpy-adapter" }
+    dap.configurations.python = {
+      {
+        type = "python",
+        request = "launch",
+        name = "Launch file",
+        program = "${file}",
+        pythonPath = function()
+          local env = vim.env.VIRTUAL_ENV or vim.env.CONDA_PREFIX
+          return env and env .. "/bin/python" or vim.fn.exepath("python3")
+        end,
+      },
+    }
+
     dap.listeners.after.event_initialized["dapui_config"] = function() dapui.open() end
     dap.listeners.before.event_terminated["dapui_config"] = function() dapui.close() end
     dap.listeners.before.event_exited["dapui_config"] = function() dapui.close() end

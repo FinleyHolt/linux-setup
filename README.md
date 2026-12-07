@@ -51,12 +51,14 @@ script in `bin/` into `~/.local/bin`. Any
 file already in one of those places is first moved to
 `<file>.bak-<timestamp>`.
 
-- **zsh**: Oh My Zsh with syntax highlighting and autosuggestions, a plain
+- **zsh**: Oh My Zsh with syntax highlighting, autosuggestions, and fzf (`Ctrl-R`
+  searches history), a plain
   `user ~/path %` prompt, micromamba, and `y` to open yazi and stay in the
   directory you left it in.
 - **Neovim**: lazy.nvim with Telescope, Neo-tree, Treesitter, Mason LSPs
   (pyright, ruff, clangd, bashls), blink.cmp, conform, gitsigns, DAP, and
-  Catppuccin. Keymaps are in [`cheatsheets/nvim`](cheatsheets/nvim).
+  Catppuccin. `nvim/lazy-lock.json` pins the plugin versions; run `:Lazy update`
+  and commit it to move them. Keymaps are in [`cheatsheets/nvim`](cheatsheets/nvim).
 - **Ghostty**: Catppuccin Macchiato, slight transparency, tabs in the
   titlebar, JetBrainsMono Nerd Font.
 - **Zed**: styled after Neovim in Ghostty: Catppuccin Macchiato at Ghostty's
@@ -67,7 +69,7 @@ file already in one of those places is first moved to
   opens a terminal as a tab beside the files; `Ctrl-Shift-O` and `Ctrl-Shift-E`
   open one in a split to the right of or below the active pane, from a file, a
   terminal, or the file or git panel, or as the first tab when none is open.
-  The Thor (`spot-asl`) is a saved remote whose one project is all of
+  The Framework (`framework`), the home server, is a saved remote whose one project is all of
   `~/Github`; `Ctrl-Alt-Shift-O` opens the remote list and `Ctrl-Alt-O` the
   recent projects. The Catppuccin theme and icons install on first launch.
 - **Remote sessions that survive sleep**: `moshr HOST [SESSION]` moshes in
