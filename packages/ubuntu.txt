@@ -15,6 +15,7 @@ htop
 iotop
 jq
 ripgrep
+fzf
 fd-find
 tmux
 mosh

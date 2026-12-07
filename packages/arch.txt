@@ -13,6 +13,7 @@ iotop
 fastfetch
 jq
 ripgrep
+fzf
 fd
 yazi
 tmux
