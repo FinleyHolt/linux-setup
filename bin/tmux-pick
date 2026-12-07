@@ -8,14 +8,22 @@
 # opens a plain ssh shell on HOST, no tmux. Esc cancels with exit 1. With no
 # sessions on HOST there is nothing to choose, and it prints "main".
 #
-# moshr and sshr call this when run without a SESSION.
+# moshr and sshr call this when run without a SESSION. HOST "local" lists this
+# machine's own sessions with no ssh, for a menu at login.
+
+# on HOST CMD -- run CMD on HOST.
+on() {
+	if [ "$1" = local ]; then sh -c "$2"; else ssh $opts "$1" "$2"; fi
+}
+opts=
 
 # fzf re-runs this script to draw the preview of the highlighted session.
 if [ "${1-}" = --preview ]; then
 	# -u: ssh's command shell runs in the POSIX locale, where tmux would print
 	# every non-ASCII character as "_". The awk drops the blank rows below the
 	# last line of output, so the preview's follow mode lands on real content.
-	ssh -o BatchMode=yes "$TMUX_PICK_HOST" "tmux -u capture-pane -ep -t '$2:'" 2>/dev/null |
+	opts='-o BatchMode=yes'
+	on "$TMUX_PICK_HOST" "tmux -u capture-pane -ep -t '$2:'" 2>/dev/null |
 		awk 'NF { last = NR } { line[NR] = $0 } END { for (i = 1; i <= last; i++) print line[i] }'
 	exit 0
 fi
@@ -26,7 +34,7 @@ host=${1:?usage: tmux-pick HOST}
 # is the only field that can itself hold a "|". Only tmux's stderr is dropped
 # ("no server running" when HOST has no sessions); ssh's own stays on the
 # terminal, since an MFA login prints its approval number there.
-sessions=$(ssh "$host" "tmux -u ls -F '#{session_activity}|#{session_name}|#{session_windows}|#{session_attached}|#{pane_current_command}|#{host_short}|#{pane_title}' 2>/dev/null")
+sessions=$(on "$host" "tmux -u ls -F '#{session_activity}|#{session_name}|#{session_windows}|#{session_attached}|#{pane_current_command}|#{host_short}|#{pane_title}' 2>/dev/null")
 [ $? -eq 255 ] && { echo "tmux-pick: cannot reach $host" >&2; exit 1; }
 [ -n "$sessions" ] || { echo main; exit 0; }
 

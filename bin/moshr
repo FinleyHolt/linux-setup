@@ -18,7 +18,7 @@ if [ -z "$session" ]; then
 	session=$(tmux-pick "$host")
 	case $? in
 	0) ;;
-	2) exec ssh "$host" ;;	# Ctrl-S in the menu
+	2) exec env LC_NOPICK=1 ssh -o SendEnv=LC_NOPICK "$host" ;;	# Ctrl-S; HOST skips its own login menu
 	*) exit 1 ;;
 	esac
 fi
