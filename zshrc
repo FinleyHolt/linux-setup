@@ -5,11 +5,10 @@ export VISUAL=nvim
 export PATH="$HOME/.local/bin:$PATH"
 
 ZSH_THEME=""
-plugins=(
-    git
-    zsh-syntax-highlighting
-    zsh-autosuggestions
-)
+plugins=(git zsh-autosuggestions)
+# fzf: Ctrl-R searches history, Ctrl-T inserts a file, Alt-C changes directory.
+(( $+commands[fzf] )) && plugins+=(fzf)
+plugins+=(zsh-syntax-highlighting)  # wraps the widgets above, so it goes last
 source "$ZSH/oh-my-zsh.sh"
 
 PROMPT='%n %~ %# '
