@@ -313,7 +313,6 @@ gnome() {
 	set_favorites \
 		org.gnome.Nautilus.desktop \
 		"com.mitchellh.ghostty.desktop|ghostty_ghostty.desktop" \
-		"firefox.desktop|firefox_firefox.desktop" \
 		"google-chrome.desktop" \
 		"code.desktop|com.microsoft.VSCode.desktop|code_code.desktop" \
 		"discord.desktop|discord_discord.desktop" \
